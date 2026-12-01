@@ -43,9 +43,10 @@ function statusClass(status) {
 }
 
 function nextLabel(status) {
+  // Keep labels similar length to avoid Action-column width jerk
   return {
     Pending: 'Start',
-    'In Progress': 'Complete',
+    'In Progress': 'Finish',
     Completed: 'Reset',
   }[status] || 'Update'
 }
@@ -140,10 +141,11 @@ function shortId(id) {
                 type="button"
                 class="btn btn--ghost btn--action"
                 :disabled="updatingId === order.id"
+                :aria-busy="updatingId === order.id"
                 :aria-label="`${nextLabel(order.status)} order ${shortId(order.id)}`"
                 @click="onAdvance(order)"
               >
-                {{ updatingId === order.id ? 'Updating…' : nextLabel(order.status) }}
+                {{ nextLabel(order.status) }}
               </button>
             </td>
           </tr>

@@ -272,12 +272,17 @@ main {
 }
 
 .col-action {
-  width: 7.5rem;
+  width: 8.75rem;
+  min-width: 8.75rem;
   white-space: nowrap;
 }
 
 .btn--action {
-  min-width: 6.5rem;
+  width: 7.75rem;
+  min-width: 7.75rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  box-sizing: border-box;
 }
 
 .filters {
