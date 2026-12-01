@@ -16,7 +16,7 @@ const filters = [
 async function onFilterChange(status) {
   orders.setStatusFilter(status)
   try {
-    await orders.fetchOrders()
+    await orders.fetchOrders({ silent: true })
   } catch (err) {
     actionError.value = err.message
   }
@@ -93,9 +93,15 @@ function shortId(id) {
     </div>
 
     <p v-if="actionError" class="form-error" role="alert">{{ actionError }}</p>
-    <p v-if="orders.loading" class="muted" role="status">Loading orders…</p>
+    <p v-if="orders.loading && !orders.orders.length" class="muted" role="status">
+      Loading orders…
+    </p>
 
-    <div v-else-if="!orders.orders.length" class="empty" role="status">
+    <div
+      v-else-if="!orders.orders.length"
+      class="empty"
+      role="status"
+    >
       No production orders yet. Create one above to get started.
     </div>
 
@@ -109,7 +115,7 @@ function shortId(id) {
             <th scope="col">Status</th>
             <th scope="col">Due date</th>
             <th scope="col">Priority</th>
-            <th scope="col">
+            <th scope="col" class="col-action">
               <span class="sr-only">Actions</span>
               Action
             </th>
@@ -129,10 +135,10 @@ function shortId(id) {
             </td>
             <td>{{ formatDate(order.dueDate) }}</td>
             <td class="num priority">{{ order.priorityScore.toFixed(1) }}</td>
-            <td>
+            <td class="col-action">
               <button
                 type="button"
-                class="btn btn--ghost"
+                class="btn btn--ghost btn--action"
                 :disabled="updatingId === order.id"
                 :aria-label="`${nextLabel(order.status)} order ${shortId(order.id)}`"
                 @click="onAdvance(order)"

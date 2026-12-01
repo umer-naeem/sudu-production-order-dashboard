@@ -20,8 +20,8 @@ export const useOrdersStore = defineStore('orders', {
   },
 
   actions: {
-    async fetchOrders() {
-      this.loading = true
+    async fetchOrders({ silent = false } = {}) {
+      if (!silent) this.loading = true
       this.error = null
       try {
         const query = this.statusFilter
@@ -33,7 +33,7 @@ export const useOrdersStore = defineStore('orders', {
         this.error = err.message
         throw err
       } finally {
-        this.loading = false
+        if (!silent) this.loading = false
       }
     },
 
@@ -43,7 +43,7 @@ export const useOrdersStore = defineStore('orders', {
         method: 'POST',
         body: JSON.stringify(payload),
       })
-      await this.fetchOrders()
+      await this.fetchOrders({ silent: true })
       return data
     },
 
@@ -53,7 +53,8 @@ export const useOrdersStore = defineStore('orders', {
         method: 'PATCH',
         body: JSON.stringify({ status }),
       })
-      await this.fetchOrders()
+      // Keep the table mounted — silent refresh avoids the loading flicker/jump
+      await this.fetchOrders({ silent: true })
       return data
     },
 

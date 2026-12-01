@@ -237,11 +237,7 @@ main {
   padding: 0.65rem 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-}
-
-.btn:hover:not(:disabled) {
-  transform: translateY(-1px);
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .btn:focus-visible,
@@ -273,6 +269,15 @@ main {
 
 .btn--ghost:hover:not(:disabled) {
   background: #eef3f8;
+}
+
+.col-action {
+  width: 7.5rem;
+  white-space: nowrap;
+}
+
+.btn--action {
+  min-width: 6.5rem;
 }
 
 .filters {
