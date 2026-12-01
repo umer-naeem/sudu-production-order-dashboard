@@ -149,7 +149,11 @@ SuDu AI’s mission is to automate roughly 80% of routine enterprise and manufac
 
 - **Backend:** deploy the Express app to Render, Railway, or Fly.io; mount a persistent volume for SQLite or switch `DATABASE_URL` to Postgres when ready.
 - **Frontend:** build with `npm run build:web` and host `frontend/dist` on Vercel/Netlify; set `VITE_API_BASE` to the public API URL.
-- Live demo URL: _not deployed in this submission; run locally with the Quick start steps above._
+- **Live demo**
+  - Frontend: https://frontend-gold-omega-17.vercel.app
+  - API: https://sudu-orders-api.vercel.app
+  - Demo login: `manager` / `sudu2026`
+  - Note: On Vercel the API uses an in-memory store (native SQLite cannot build on Vercel’s Node runtime). Local development still uses SQLite via `better-sqlite3`.
 
 ## AI Usage Log
 

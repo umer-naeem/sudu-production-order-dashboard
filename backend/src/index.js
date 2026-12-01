@@ -1,6 +1,13 @@
 require('dotenv').config();
-require('./db/connection');
-const { seedIfEmpty } = require('./db/seed');
+
+const useMemory =
+  Boolean(process.env.VERCEL) || process.env.USE_MEMORY_STORE === 'true';
+
+if (!useMemory) {
+  require('./db/connection');
+}
+
+const { seedIfEmpty } = require('./services/orderService');
 const { createApp } = require('./app');
 
 seedIfEmpty();

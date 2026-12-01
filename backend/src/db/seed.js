@@ -77,7 +77,7 @@ function seed({ reset = true } = {}) {
 
 function seedIfEmpty() {
   const { count } = db.prepare('SELECT COUNT(*) AS count FROM orders').get();
-  if (count === 0) {
+  if (Number(count) === 0) {
     seed({ reset: false });
   }
 }

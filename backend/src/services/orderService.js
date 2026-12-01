@@ -1,72 +1,61 @@
-const { v4: uuidv4 } = require('uuid');
-const { db } = require('../db/connection');
-const { computePriorityScore } = require('../utils/priority');
 const { notFound } = require('../utils/errors');
 
-function mapRow(row) {
-  return {
-    id: row.id,
-    productName: row.product_name,
-    quantity: row.quantity,
-    status: row.status,
-    dueDate: row.due_date,
-    priorityScore: row.priority_score,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
-  };
+const useMemory =
+  Boolean(process.env.VERCEL) || process.env.USE_MEMORY_STORE === 'true';
+
+let sqliteService = null;
+let memoryStore = null;
+
+if (useMemory) {
+  memoryStore = require('../db/memoryStore');
+} else {
+  try {
+    sqliteService = require('./orderService.sqlite');
+  } catch (err) {
+    console.warn(
+      '[orders] SQLite unavailable, falling back to memory store:',
+      err.message
+    );
+    memoryStore = require('../db/memoryStore');
+  }
 }
 
-function listOrders({ status } = {}) {
-  let sql = 'SELECT * FROM orders';
-  const params = [];
-
-  if (status) {
-    sql += ' WHERE status = ?';
-    params.push(status);
-  }
-
-  sql += ' ORDER BY priority_score DESC, due_date ASC';
-
-  const rows = db.prepare(sql).all(...params);
-  return rows.map(mapRow);
+function listOrders(options) {
+  if (memoryStore) return memoryStore.listOrders(options);
+  return sqliteService.listOrders(options);
 }
 
 function getOrderById(id) {
-  const row = db.prepare('SELECT * FROM orders WHERE id = ?').get(id);
-  if (!row) {
+  const order = memoryStore
+    ? memoryStore.getOrderById(id)
+    : sqliteService.getOrderById(id);
+  if (!order) {
     throw notFound(`Order ${id} not found`);
   }
-  return mapRow(row);
+  return order;
 }
 
-function createOrder({ productName, quantity, dueDate }) {
-  const id = uuidv4();
-  const now = new Date().toISOString();
-  const priorityScore = computePriorityScore(quantity, dueDate);
-  const normalizedDue = new Date(dueDate).toISOString().slice(0, 10);
-
-  db.prepare(
-    `INSERT INTO orders
-      (id, product_name, quantity, status, due_date, priority_score, created_at, updated_at)
-     VALUES (?, ?, ?, 'Pending', ?, ?, ?, ?)`
-  ).run(id, productName, quantity, normalizedDue, priorityScore, now, now);
-
-  return getOrderById(id);
+function createOrder(payload) {
+  if (memoryStore) return memoryStore.createOrder(payload);
+  return sqliteService.createOrder(payload);
 }
 
 function updateOrderStatus(id, status) {
   getOrderById(id);
-  const now = new Date().toISOString();
-
-  db.prepare(
-    'UPDATE orders SET status = ?, updated_at = ? WHERE id = ?'
-  ).run(status, now, id);
-
-  return getOrderById(id);
+  if (memoryStore) {
+    return memoryStore.updateOrderStatus(id, status);
+  }
+  return sqliteService.updateOrderStatus(id, status);
 }
 
 function clearAllOrders() {
-  db.prepare('DELETE FROM orders').run();
+  if (memoryStore) return memoryStore.clearAllOrders();
+  return sqliteService.clearAllOrders();
+}
+
+function seedIfEmpty() {
+  if (memoryStore) return memoryStore.seedIfEmpty();
+  return sqliteService.seedIfEmpty();
 }
 
 module.exports = {
@@ -75,5 +64,5 @@ module.exports = {
   createOrder,
   updateOrderStatus,
   clearAllOrders,
-  mapRow,
+  seedIfEmpty,
 };
