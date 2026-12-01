@@ -43,10 +43,16 @@ function logout() {
       </div>
 
       <div v-if="auth.isAuthenticated" class="topbar__meta">
-        <span class="user-chip" aria-label="Signed in user">
-          {{ auth.user?.username }}
-        </span>
-        <button type="button" class="btn btn--ghost" @click="logout">
+        <div class="user-menu" aria-label="Signed in user">
+          <span class="user-menu__avatar" aria-hidden="true">
+            {{ (auth.user?.username || 'U').charAt(0).toUpperCase() }}
+          </span>
+          <div class="user-menu__copy">
+            <span class="user-menu__name">{{ auth.user?.username }}</span>
+            <span class="user-menu__role">Production manager</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn--text" @click="logout">
           Sign out
         </button>
       </div>
