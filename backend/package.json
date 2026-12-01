@@ -1,0 +1,31 @@
+{
+  "name": "production-orders-api",
+  "version": "1.0.0",
+  "description": "Production Order Dashboard API for SuDu AI ERP pre-task",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "NODE_ENV=test jest --runInBand --forceExit --watchman=false",
+    "seed": "node src/db/seed.js"
+  },
+  "keywords": ["erp", "production-orders", "express"],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^11.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"]
+  }
+}

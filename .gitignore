@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build / dist
+dist/
+frontend/dist/
+backend/coverage/
+
+# Environment
+.env
+.env.local
+*.local
+
+# Database
+backend/data/*.db
+backend/data/*.db-*
+!backend/data/.gitkeep
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test
+coverage/
+.nyc_output/

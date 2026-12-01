@@ -1,0 +1,15 @@
+{
+  "name": "sudu-production-order-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SuDu AI Production Order Dashboard pre-task",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "seed": "npm run seed --prefix backend",
+    "dev:api": "npm run dev --prefix backend",
+    "dev:web": "npm run dev --prefix frontend",
+    "test": "npm test --prefix backend",
+    "start:api": "npm start --prefix backend",
+    "build:web": "npm run build --prefix frontend"
+  }
+}
