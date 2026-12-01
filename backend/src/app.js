@@ -7,14 +7,11 @@ const { errorHandler } = require('./middleware/errorHandler');
 function createApp() {
   const app = express();
 
-  const allowedOrigins = (process.env.CORS_ORIGIN || '')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean);
-
+  // Reflect request Origin so the Vercel frontend (and aliases) can call the API.
   app.use(
     cors({
-      origin: allowedOrigins.length ? allowedOrigins : true,
+      origin: true,
+      credentials: false,
     })
   );
   app.use(express.json());
