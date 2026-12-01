@@ -7,7 +7,16 @@ const { errorHandler } = require('./middleware/errorHandler');
 function createApp() {
   const app = express();
 
-  app.use(cors());
+  const allowedOrigins = (process.env.CORS_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  app.use(
+    cors({
+      origin: allowedOrigins.length ? allowedOrigins : true,
+    })
+  );
   app.use(express.json());
 
   app.get('/api/health', (req, res) => {

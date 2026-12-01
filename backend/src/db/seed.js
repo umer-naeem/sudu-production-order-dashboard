@@ -42,8 +42,10 @@ function daysFromNow(n) {
   return d.toISOString().slice(0, 10);
 }
 
-function seed() {
-  db.prepare('DELETE FROM orders').run();
+function seed({ reset = true } = {}) {
+  if (reset) {
+    db.prepare('DELETE FROM orders').run();
+  }
 
   const insert = db.prepare(`
     INSERT INTO orders
@@ -73,4 +75,15 @@ function seed() {
   console.log(`Seeded ${samples.length} production orders.`);
 }
 
-seed();
+function seedIfEmpty() {
+  const { count } = db.prepare('SELECT COUNT(*) AS count FROM orders').get();
+  if (count === 0) {
+    seed({ reset: false });
+  }
+}
+
+if (require.main === module) {
+  seed({ reset: true });
+}
+
+module.exports = { seed, seedIfEmpty };

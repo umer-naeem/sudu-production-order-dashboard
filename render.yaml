@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sudu-production-orders-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_USER
+        value: manager
+      - key: DEMO_PASSWORD
+        value: sudu2026
+      - key: CORS_ORIGIN
+        sync: false
